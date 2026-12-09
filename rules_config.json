@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-09T11:14:44.746Z",
+  "sims": [
+    {
+      "slotIndex": 0,
+      "label": "سیم‌کارت ۱",
+      "operator": "همراه اول",
+      "phoneNumber": "09123456789"
+    },
+    {
+      "slotIndex": 1,
+      "label": "سیم‌کارت ۲",
+      "operator": "ایرانسل",
+      "phoneNumber": "09359876543"
+    }
+  ],
+  "templates": [
+    {
+      "id": "tpl_full",
+      "name": "قالب کامل مخابراتی",
+      "body": "دریافتی روی {sim} ({operator})\nاز: {sender}\nزمان: {time}\n---\n{body}"
+    },
+    {
+      "id": "tpl_otp",
+      "name": "قالب فشرده کد تایید و بانکی",
+      "body": "[{sim}] {sender}:\n{body}"
+    },
+    {
+      "id": "tpl_clean",
+      "name": "قالب ساده بدون زمان",
+      "body": "فرستنده: {sender}\n{body}"
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule_sim2_all",
+      "name": "همه پیامک‌های سیم‌کارت ۲ (با حذف فوری)",
+      "enabled": true,
+      "sourceSim": "sim2",
+      "sendViaSim": "same",
+      "destinations": [
+        "09121112233"
+      ],
+      "senderFilterMode": "all",
+      "senderPatterns": [],
+      "keywordFilterMode": "all",
+      "keywords": [],
+      "templateId": "tpl_full",
+      "customTemplateBody": "",
+      "autoDelete": true,
+      "deleteOnlyOnSuccess": true
+    },
+    {
+      "id": "rule_bank_otp",
+      "name": "پیامک‌های بانکی و رمز پویا به دو شماره",
+      "enabled": true,
+      "sourceSim": "any",
+      "sendViaSim": "sim1",
+      "destinations": [
+        "09121112233",
+        "09194445566"
+      ],
+      "senderFilterMode": "all",
+      "senderPatterns": [],
+      "keywordFilterMode": "contains_any",
+      "keywords": [
+        "رمز",
+        "کد تایید",
+        "برداشت",
+        "واریز"
+      ],
+      "templateId": "tpl_otp",
+      "customTemplateBody": "",
+      "autoDelete": true,
+      "deleteOnlyOnSuccess": true
+    },
+    {
+      "id": "rule_sim1_work",
+      "name": "پیام‌های کاری سیم‌کارت ۱ (بدون حذف)",
+      "enabled": false,
+      "sourceSim": "sim1",
+      "sendViaSim": "sim1",
+      "destinations": [
+        "09357778899"
+      ],
+      "senderFilterMode": "whitelist",
+      "senderPatterns": [
+        "09120001122",
+        "ParsShop"
+      ],
+      "keywordFilterMode": "all",
+      "keywords": [],
+      "templateId": "tpl_clean",
+      "customTemplateBody": "",
+      "autoDelete": false,
+      "deleteOnlyOnSuccess": true
+    }
+  ]
+}
